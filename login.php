@@ -10,8 +10,9 @@ if (isset($_POST['login'])) {
         // simpan ke session
         $_SESSION['username'] = htmlspecialchars($username);
         $_SESSION['password'] = $password;
-        // redirect ke home.php
-        header('Location: home.php');
+        $_SESSION['user_id'] = 1; // Set user_id untuk session
+        // redirect ke beranda.php
+        header('Location: beranda.php');
         exit;
     } else {
         $hasil = "Username dan password harus diisi";
